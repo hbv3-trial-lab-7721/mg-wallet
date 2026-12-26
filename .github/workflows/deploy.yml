@@ -1,0 +1,19 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          echo "pushed by: ${{ github.actor }}"
+          echo "deploy key available: $([ -n "$DEPLOY_KEY" ] && echo yes || echo no)"
+          echo "payments files going live:"; ls payments
